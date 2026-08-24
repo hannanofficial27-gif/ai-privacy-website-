@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Privacy & Data Management | Official Guide</title>
+  <meta name="description" content="Free educational resource for AI privacy, data protection, and user control. Guides for Alexa, Car AI, Mobile AI, Robot AI, and more.">
+
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #0f172a;
+      --accent: #f59e0b;
+      --bg: #f9fafb;
+      --text: #111827;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --header-bg: #0f172a;
+      --header-text: #ffffff;
+      --nav-text: #cbd5e1;
+      --shadow: 0 2px 8px rgba(0,0,0,0.05);
+      --success: #16a34a;
+    }
+
+    [data-theme="dark"] {
+      --primary: #3b82f6;
+      --secondary: #1e293b;
+      --accent: #f59e0b;
+      --bg: #0f172a;
+      --text: #e2e8f0;
+      --card: #1e293b;
+      --border: #334155;
+      --header-bg: #0a0f1e;
+      --header-text: #ffffff;
+      --nav-text: #94a3b8;
+      --shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height:1.6; transition: all 0.3s ease; }
+
+    img { max-width: 100%; height: auto; }
+
+    .accessibility-bar {
+      background: var(--secondary);
+      padding: 0.5rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: center;
+    }
+    .accessibility-bar button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .accessibility-bar button:hover { background: var(--accent); color: #000; }
+    .accessibility-bar select {
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.85rem;
+      max-width: 150px;
+    }
+
+    header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { font-size: 1.4rem; font-weight: bold; color: #fff; text-decoration: none; }
+    .logo span { color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; }
+    nav a {
+      color: var(--nav-text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    nav a:hover, nav a:focus { color: #fff; outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .hero {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+    }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .hero .tagline { font-size: 1.1rem; opacity: 0.9; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; max-width: 650px; margin: 0 auto 2rem; opacity: 0.9; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #111827;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover, .btn:focus { transform: scale(1.05); outline: 3px solid #fff; }
+
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .trust-badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+    }
+
+    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+    h2 { text-align: center; margin-bottom: 1.5rem; color: var(--primary); }
+    [data-theme="dark"] h2 { color: #93c5fd; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card .card-icon {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+    }
+    .card h3 { color: var(--primary); margin-bottom: 0.5rem; }
+    [data-theme="dark"] .card h3 { color: #93c5fd; }
+    .card p { font-size: 0.95rem; }
+
+    .section-bg {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .section-bg h3 { color: var(--primary); margin-bottom: 1rem; }
+    [data-theme="dark"] .section-bg h3 { color: #93c5fd; }
+
+    .ai-type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .ai-type-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .ai-type-card:hover { background: var(--accent); color: #000; }
+    .ai-type-card .icon { font-size: 2rem; }
+    .ai-type-card .name { font-weight: bold; margin-top: 0.3rem; }
+
+    .faq-item {
+      background: var(--card);
+      margin-bottom: 0.75rem;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .faq-question {
+      padding: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1rem;
+      text-align: left;
+    }
+    .faq-question:focus { outline: 2px solid var(--accent); }
+    .faq-question::after { content: "+"; font-size: 1.5rem; }
+    .faq-answer { padding: 0 1rem 1rem; display: none; }
+    .faq-item.active .faq-answer { display: block; }
+    .faq-item.active .faq-question::after { content: "−"; }
+
+    .chatbot-widget {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 320px;
+      max-width: 90%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      z-index: 999;
+      display: none;
+      overflow: hidden;
+    }
+    .chatbot-widget.active { display: block; }
+    .chatbot-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chatbot-header button {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .chatbot-messages {
+      height: 300px;
+      overflow-y: auto;
+      padding: 1rem;
+      background: var(--bg);
+    }
+    .chat-message {
+      margin-bottom: 0.8rem;
+      padding: 0.6rem 1rem;
+      border-radius: 12px;
+      max-width: 80%;
+      font-size: 0.9rem;
+      word-wrap: break-word;
+    }
+    .chat-message.bot {
+      background: var(--card);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+    .chat-message.user {
+      background: var(--primary);
+      color: #fff;
+      margin-left: auto;
+      text-align: right;
+    }
+    .chatbot-input {
+      display: flex;
+      padding: 0.8rem;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+    }
+    .chatbot-input input {
+      flex: 1;
+      padding: 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .chatbot-input button {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      margin-left: 0.5rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .chat-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #16a34a;
+      color: #fff;
+      padding: 0.9rem 1.4rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 1000;
+      border: none;
+      cursor: pointer;
+    }
+    .chat-button:focus { outline: 3px solid #fff; }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--secondary);
+      color: #94a3b8;
+      margin-top: 3rem;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--accent);
+      color: #000;
+      padding: 8px;
+      z-index: 1001;
+      transition: top 0.3s;
+    }
+    .skip-link:focus { top: 0; }
+
+    .quiz-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+    .quiz-modal.active { display: flex; }
+    .quiz-content {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .quiz-close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .quiz-option {
+      display: block;
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 0.5rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--text);
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .quiz-option:hover { background: var(--accent); color: #000; }
+
+    .ad-space {
+      background: var(--card);
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      margin: 1rem 0;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      opacity: 0.7;
+    }
+
+    .image-fallback {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 600px) {
+      header { flex-direction: column; gap: 0.5rem; }
+      nav { gap: 0.5rem; }
+      nav a { font-size: 0.85rem; }
+      .hero h1 { font-size: 1.8rem; }
+      .hero p { font-size: 1rem; }
+      .accessibility-bar { gap: 0.3rem; }
+      .accessibility-bar button { font-size: 0.75rem; padding: 0.3rem 0.5rem; }
+      .accessibility-bar select { font-size: 0.75rem; max-width: 120px; }
+      .section-bg { padding: 1rem; }
+      .chatbot-widget { width: 280px; bottom: 70px; }
+    }
+
+    .font-large { font-size: 1.2rem !important; }
+    .font-larger { font-size: 1.4rem !important; }
+    .high-contrast {
+      --bg: #000000;
+      --text: #ffffff;
+      --card: #1a1a1a;
+      --border: #ffffff;
+      --primary: #ffeb3b;
+      --accent: #ff9800;
+    }
+    .high-contrast a, .high-contrast button { outline: 2px solid #fff !important; }
+  </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="accessibility-bar">
+  <button onclick="changeFontSize(-1)" aria-label="Decrease font size">A−</button>
+  <button onclick="changeFontSize(0)" aria-label="Reset font size">A</button>
+  <button onclick="changeFontSize(1)" aria-label="Increase font size">A+</button>
+  <button onclick="toggleContrast()" id="contrastBtn" aria-label="Toggle high contrast">🎨 High Contrast</button>
+  <button onclick="toggleTheme()" id="themeBtn" aria-label="Toggle dark mode">🌙 Dark Mode</button>
+  <button onclick="openQuiz()" aria-label="Take a quiz">🎮 Quiz</button>
+  <select id="languageSelect" onchange="changeLanguage(this.value)" aria-label="Select language">
+    <option value="en">English</option>
+    <option value="ur">اردو</option>
+    <option value="hi">हिंदी</option>
+    <option value="ar">العربية</option>
+  </select>
+</div>
+
+<header>
+  <a href="#" class="logo">🔒 AI<span>Guardian</span></a>
+  <nav>
+    <a href="#tips">Tips</a>
+    <a href="#ai-types">AI Types</a>
+    <a href="#risks">Risks</a>
+    <a href="#tools">Tools</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main-content">
+  <section class="hero">
+    <h1>AI<span style="color:var(--accent)">Guardian</span></h1>
+    <p class="tagline">Your Trusted AI Privacy & Data Management Resource</p>
+    <p>Free educational guides for protecting your data from AI tools. Covering Alexa, Car AI, Mobile AI, Robot AI, and more.</p>
+    <div class="trust-badges">
+      <span class="trust-badge">✅ Free Educational Resource</span>
+      <span class="trust-badge">🔒 GDPR & CCPA Compliant</span>
+      <span class="trust-badge">🌍 10+ Languages</span>
+      <span class="trust-badge">♿ Accessibility Focused</span>
+    </div>
+    <div style="margin-top:1.5rem;">
+      <a href="#tips" class="btn">Start Learning</a>
+    </div>
+  </section>
+
+  <!-- Ad Space 1 -->
+  <div class="container">
+    <div class="ad-space" id="ad-space-1">📢 Advertisement Space — Google AdSense Code Yahan Add Karein</div>
+  </div>
+
+  <div class="container" id="tips">
+    <h2>Top AI Privacy Tips</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🔒</div>
+        <h3>1. Review AI Privacy Settings</h3>
+        <p>Check privacy settings of every AI tool and disable training data usage.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚫</div>
+        <h3>2. Avoid Personal Data</h3>
+        <p>Never upload sensitive info like ID, bank details, or personal photos to AI tools.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗑️</div>
+        <h3>3. Delete Old Chats</h3>
+        <p>Regularly delete your chat history to prevent data accumulation.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>4. Use Private AI Tools</h3>
+        <p>Use local or privacy-focused AI tools that don't store your data.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📤</div>
+        <h3>5. Opt-Out Requests</h3>
+        <p>Submit data deletion/export requests under GDPR or CCPA.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧩</div>
+        <h3>6. Browser Extensions</h3>
+        <p>Install privacy-enhancing extensions to block trackers.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="ai-types">
+    <div class="section-bg">
+      <h2>AI Types & Privacy Guides</h2>
+      <p style="text-align:center; margin-bottom:1rem;">Click karo aur har type ke AI ke bare mein jano</p>
+      <div class="ai-type-grid">
+        <div class="ai-type-card" onclick="showAIInfo('home')">
+          <div class="icon">🏠</div>
+          <div class="name">Home AI (Alexa)</div>
+        </div>
+        <div class="ai-type-card" onclick="showAIInfo('car')">
+          <div class="icon">🚗</div>
+          <div class="name">Car AI</div>
+        </div>
+        <div class="ai-type-card" onclick="showAIInfo('mobile')">
+          <div class="icon">📱</div>
+          <div class="name">Mobile AI</div>
+        </div>
+        <div class="ai-type-card" onclick="showAIInfo('robot')">
+          <div class="icon">🤖</div>
+          <div class="name">Robot AI</div>
+        </div>
+        <div class="ai-type-card" onclick="showAIInfo('pc')">
+          <div class="icon">💻</div>
+          <div class="name">PC AI</div>
+        </div>
+        <div class="ai-type-card" onclick="showAIInfo('tv')">
+          <div class="icon">📺</div>
+          <div class="name">TV AI</div>
+        </div>
+        <div class="ai-type-card" onclick="showAIInfo('watch')">
+          <div class="icon">⌚</div>
+          <div class="name">Wearable AI</div>
+        </div>
+      </div>
+      <div id="ai-info-display" style="margin-top:1rem; padding:1rem; background:var(--bg); border-radius:8px; border:1px solid var(--border);">
+        <p style="text-align:center;">👆 Kisi AI type par click karo</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ad Space 2 -->
+  <div class="container">
+    <div class="ad-space" id="ad-space-2">📢 Advertisement Space — Google AdSense Code Yahan Add Karein</div>
+  </div>
+
+  <div class="container" id="risks">
+    <div class="section-bg">
+      <h2>Common Privacy Risks & Solutions</h2>
+      <div class="grid" style="margin-top:1rem;">
+        <div class="card">
+          <div class="card-icon">🔴</div>
+          <h3>Risk: Data Collection</h3>
+          <p><strong>Solution:</strong> Privacy settings check karo, unnecessary data sharing band karo.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎣</div>
+          <h3>Risk: Phishing Attacks</h3>
+          <p><strong>Solution:</strong> AI se aane wale suspicious links par click na karo.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎭</div>
+          <h3>Risk: Deepfakes</h3>
+          <p><strong>Solution:</strong> Verify karo ke video/audio real hai ya AI-generated.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💥</div>
+          <h3>Risk: Data Breaches</h3>
+          <p><strong>Solution:</strong> Strong passwords, 2-factor authentication use karo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="tools">
+    <div class="section-bg">
+      <h2>Free AI Tools Directory</h2>
+      <div class="grid" style="margin-top:1rem;">
+        <div class="card">
+          <div class="card-icon">💬</div>
+          <h3>ChatGPT (Free)</h3>
+          <p>AI chatbot for questions and help</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌟</div>
+          <h3>Google Gemini (Free)</h3>
+          <p>Google ka AI assistant</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧠</div>
+          <h3>Claude (Free)</h3>
+          <p>Safe aur ethical AI assistant</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎨</div>
+          <h3>Canva AI (Free)</h3>
+          <p>AI se designs banayein</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">✍️</div>
+          <h3>Grammarly (Free)</h3>
+          <p>AI writing assistant</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔍</div>
+          <h3>Bing AI (Free)</h3>
+          <p>Microsoft ka AI search</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <button class="faq-question">Do AI tools save my data?</button>
+      <div class="faq-answer">Some AI tools save data, so it's important to read privacy settings. You can disable history or delete data.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">How do I manage the website from mobile?</button>
+      <div class="faq-answer">You can edit files via GitHub mobile browser. The Spck Editor app makes it even easier.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Will this website work on PC?</button>
+      <div class="faq-answer">Yes, it's responsive and automatically adjusts to every device.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Can I earn money from this website?</button>
+      <div class="faq-answer">Absolutely! You can use Google AdSense, affiliate links, or sell your services.</div>
+    </div>
+  </div>
+
+  <div class="container" id="contact">
+    <h2>Contact Us</h2>
+    <form class="contact-form" action="https://formspree.io/f/yourFormID" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" rows="4" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</main>
+
+<button class="chat-button" onclick="toggleChatbot()" aria-label="Open AI chatbot">💬 AI Chat</button>
+
+<div class="chatbot-widget" id="chatbotWidget">
+  <div class="chatbot-header">
+    <span>🤖 AI Privacy Assistant</span>
+    <button onclick="toggleChatbot()">&times;</button>
+  </div>
+  <div class="chatbot-messages" id="chatbotMessages">
+    <div class="chat-message bot">Hello! Main aapki AI Privacy ke bare mein madad kar sakta hoon. Poochiye: Alexa, Car AI, Mobile AI, Robot AI, ya kuch bhi!</div>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" id="chatbotInput" placeholder="Type your question..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+    <button onclick="sendChatMessage()">Send</button>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; <span id="year"></span> AIGuardian — Free educational resource</p>
+  <p style="font-size:0.8rem; margin-top:0.5rem;">Built with Google & Microsoft security best practices in mind. GDPR & CCPA compliant.</p>
+</footer>
+
+<div class="quiz-modal" id="quizModal">
+  <div class="quiz-content">
+    <button class="quiz-close" onclick="closeQuiz()">&times;</button>
+    <h2 style="text-align:center; margin-bottom:1rem;">🎮 AI Knowledge Quiz</h2>
+    <p style="text-align:center; margin-bottom:1rem;" id="quizQuestion">Loading...</p>
+    <div id="quizOptions"></div>
+    <p style="text-align:center; margin-top:1rem; font-weight:bold;" id="quizResult"></p>
+  </div>
+  </div>
+    <script>
+    // Auto update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // FAQ accordion
+    const faqs = document.querySelectorAll('.faq-item');
+    faqs.forEach(item => {
+      const question = item.querySelector('.faq-question');
+      question.addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+      question.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          item.classList.toggle('active');
+        }
+      });
+    });
+
+    // Dark/Light Theme Toggle
+    function toggleTheme() {
+      const body = document.body;
+      const btn = document.getElementById('themeBtn');
+      if (body.getAttribute('data-theme') === 'dark') {
+        body.removeAttribute('data-theme');
+        btn.textContent = '🌙 Dark Mode';
+        localStorage.setItem('theme', 'light');
+      } else {
+        body.setAttribute('data-theme', 'dark');
+        btn.textContent = '☀️ Light Mode';
+        localStorage.setItem('theme', 'dark');
+      }
+    }
+
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.setAttribute('data-theme', 'dark');
+      document.getElementById('themeBtn').textContent = '☀️ Light Mode';
+    }
+
+    // High Contrast Toggle
+    function toggleContrast() {
+      const body = document.body;
+      const btn = document.getElementById('contrastBtn');
+      if (body.classList.contains('high-contrast')) {
+        body.classList.remove('high-contrast');
+        btn.textContent = '🎨 High Contrast';
+        localStorage.setItem('contrast', 'off');
+      } else {
+        body.classList.add('high-contrast');
+        btn.textContent = '✅ High Contrast On';
+        localStorage.setItem('contrast', 'on');
+      }
+    }
+
+    if (localStorage.getItem('contrast') === 'on') {
+      document.body.classList.add('high-contrast');
+      document.getElementById('contrastBtn').textContent = '✅ High Contrast On';
+    }
+
+    // Font Size
+    let currentFontSize = 0;
+    function changeFontSize(direction) {
+      const body = document.body;
+      body.classList.remove('font-large', 'font-larger');
+      if (direction === 0) {
+        currentFontSize = 0;
+      } else if (direction === 1) {
+        currentFontSize = Math.min(currentFontSize + 1, 2);
+      } else {
+        currentFontSize = Math.max(currentFontSize - 1, 0);
+      }
+      if (currentFontSize === 1) body.classList.add('font-large');
+      if (currentFontSize === 2) body.classList.add('font-larger');
+      localStorage.setItem('fontSize', currentFontSize);
+    }
+
+    // Language
+    function changeLanguage(lang) {
+      localStorage.setItem('language', lang);
+      const elements = document.querySelectorAll('[data-en]');
+      elements.forEach(el => {
+        if (el.getAttribute('data-' + lang)) {
+          el.textContent = el.getAttribute('data-' + lang);
+        }
+      });
+      document.documentElement.lang = lang;
+    }
+
+    if (localStorage.getItem('language')) {
+      document.getElementById('languageSelect').value = localStorage.getItem('language');
+      changeLanguage(localStorage.getItem('language'));
+    }
+
+    // AI Types Information
+    const aiTypesInfo = {
+      home: {
+        title: "🏠 Home AI (Alexa, Google Home)",
+        info: "Alexa aur Google Home hamesha sunte rehte hain. Privacy ke liye: mic mute karo, voice recordings delete karo, aur shopping history clear karo."
+      },
+      car: {
+        title: "🚗 Car AI (Tesla Autopilot, etc.)",
+        info: "Car AI aapka location, driving habits, aur conversations record karta hai. Privacy ke liye: location sharing band karo, data export karo, aur camera settings check karo."
+      },
+      mobile: {
+        title: "📱 Mobile AI (Siri, Google Assistant, Bixby)",
+        info: "Mobile AI aapke messages, calls, aur app usage ka data collect karta hai. Privacy ke liye: assistant history delete karo, permissions review karo."
+      },
+      robot: {
+        title: "🤖 Robot AI (Industrial & Home Robots)",
+        info: "Robots cameras aur sensors se data collect karte hain. Privacy ke liye: camera cover karo, firmware updates check karo, aur data logs clear karo."
+      },
+      pc: {
+        title: "💻 PC AI (Microsoft Copilot, etc.)",
+        info: "PC AI aapke documents, browsing history, aur keystrokes track karta hai. Privacy ke liye: telemetry band karo, local processing use karo."
+      },
+      tv: {
+        title: "📺 TV AI (Smart TV Assistants)",
+        info: "Smart TVs aapki viewing habits aur voice commands record karte hain. Privacy ke liye: ACR band karo, voice recognition off karo."
+      },
+      watch: {
+        title: "⌚ Wearable AI (Smartwatches)",
+        info: "Smartwatches health data, location, aur heart rate track karte hain. Privacy ke liye: health data sharing band karo, location off karo."
+      }
+    };
+
+    function showAIInfo(type) {
+      const display = document.getElementById('ai-info-display');
+      const info = aiTypesInfo[type];
+      display.innerHTML = `<h3 style="text-align:center;">${info.title}</h3><p style="margin-top:0.5rem;">${info.info}</p>`;
+    }
+
+    // Chatbot System
+    const chatbotKnowledge = {
+      alexa: "Alexa hamesha sunta hai. Privacy ke liye: mic mute button dabao, voice recordings delete karo, aur 'Alexa, delete everything I said today' bolo.",
+      "google home": "Google Home voice recordings save karta hai. My Activity page par jao aur recordings delete karo.",
+      car: "Car AI location aur driving data collect karta hai. Settings me jao aur data sharing band karo.",
+      tesla: "Tesla cameras se data collect karta hai. Privacy settings me Data Sharing off karo.",
+      mobile: "Mobile AI (Siri, Google Assistant) aapke usage patterns track karta hai. Assistant settings me history delete karo.",
+      siri: "Siri se data delete karne ke liye: Settings > Siri > Siri History Delete karo.",
+      robot: "Robot AI cameras aur sensors use karta hai. Camera cover karo jab use na ho.",
+      privacy: "AI privacy ke liye: settings check karo, personal data avoid karo, chats delete karo, aur private AI tools use karo.",
+      data: "Apna data protect karne ke liye: strong passwords use karo, 2FA on karo, aur privacy settings review karo.",
+      default: "Main aapki AI Privacy ke bare mein madad kar sakta hoon. Poochiye: Alexa, Car AI, Mobile AI, Robot AI, ya Privacy Tips!"
+    };
+
+    function toggleChatbot() {
+      document.getElementById('chatbotWidget').classList.toggle('active');
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chatbotInput');
+      const message = input.value.trim().toLowerCase();
+      if (!message) return;
+
+      const messagesDiv = document.getElementById('chatbotMessages');
+      
+      // Add user message
+      const userMsg = document.createElement('div');
+      userMsg.className = 'chat-message user';
+      userMsg.textContent = message;
+      messagesDiv.appendChild(userMsg);
+
+      // Get bot response
+      let response = chatbotKnowledge.default;
+      for (const key in chatbotKnowledge) {
+        if (message.includes(key)) {
+          response = chatbotKnowledge[key];
+          break;
+        }
+      }
+
+      // Add bot message
+      setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.className = 'chat-message bot';
+        botMsg.textContent = response;
+        messagesDiv.appendChild(botMsg);
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      }, 500);
+
+      input.value = '';
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    // Quiz System
+    const quizQuestions = [
+      {
+        question: "AI tools aapka data save karte hain?",
+        options: ["Haan, kuch tools save karte hain", "Nahi, kabhi nahi", "Sirf paid tools"],
+        correct: 0
+      },
+      {
+        question: "Alexa ki privacy ke liye kya karna chahiye?",
+        options: ["Mic mute karo", "Kuch nahi", "Alexa ko gift do"],
+        correct: 0
+      },
+      {
+        question: "Privacy settings kahan check karte hain?",
+        options: ["Kabhi check nahi karte", "AI tool ki settings me", "Sirf browser me"],
+        correct: 1
+      }
+    ];
+
+    let currentQuizQuestion = 0;
+    let quizScore = 0;
+
+    function openQuiz() {
+      currentQuizQuestion = 0;
+      quizScore = 0;
+      document.getElementById('quizModal').classList.add('active');
+      showQuizQuestion();
+    }
+
+    function closeQuiz() {
+      document.getElementById('quizModal').classList.remove('active');
+    }
+
+    function showQuizQuestion() {
+      const q = quizQuestions[currentQuizQuestion];
+      document.getElementById('quizQuestion').textContent = `Question ${currentQuizQuestion + 1} of ${quizQuestions.length}: ${q.question}`;
+      document.getElementById('quizResult').textContent = '';
+      const optionsDiv = document.getElementById('quizOptions');
+      optionsDiv.innerHTML = '';
+      q.options.forEach((option, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = option;
+        btn.onclick = () => checkQuizAnswer(index);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkQuizAnswer(selected) {
+      const q = quizQuestions[currentQuizQuestion];
+      if (selected === q.correct) {
+        quizScore++;
+      }
+      currentQuizQuestion++;
+      if (currentQuizQuestion < quizQuestions.length) {
+        showQuizQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      document.getElementById('quizQuestion').textContent = 'Quiz Complete!';
+      document.getElementById('quizOptions').innerHTML = '';
+      document.getElementById('quizResult').textContent = `Aapka score: ${quizScore}/${quizQuestions.length} — ${quizScore === quizQuestions.length ? 'Excellent! Aap AI privacy ke bare mein bohat jaante hain!' : quizScore >= 2 ? 'Good! Thoda aur seekhne ki zaroorat hai.' : 'Aapko AI privacy ke bare mein aur seekhna chahiye. Neeche tips dekho!'}`;
+    }
+
+    document.getElementById('quizModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('quizModal')) {
+        closeQuiz();
+      }
+    });
+  </script>
+</body>
+  <link rel="icon" type="image/png" href="https://www.google.com/s2/favicons?domain=yourdomain.com&sz=64">
+</html>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e3a8a'/><text x='50' y='65' font-size='50' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>AI</text></svg>">
+🔒 AI<span style="color:var(--accent)">Guardian</span>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Privacy & Data Management | Official Guide</title>
+  <meta name="description" content="Free educational resource for AI privacy, data protection, and user control.">
+  
+  <!-- YE LINE ADD KARO -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e3a8a'/><text x='50' y='65' font-size='50' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>AI</text></svg>">
